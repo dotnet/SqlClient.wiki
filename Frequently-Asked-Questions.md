@@ -29,3 +29,10 @@ The package supports .NET Framework 4.6 and up, .NET Core 2.1 and up, and .NET S
 ### 7. Can I use Microsoft.Data.SqlClient and System.Data.SqlClient at the same time / in the same application?
 
 Yes. The libraries can reside side by side just like any other library, but since they contain the same class names this could cause confusion. We recommend porting entirely to one or the other if possible.
+
+### 8. Where is the documentation for Microsoft.Data.SqlClient?
+
+It's coming. In the meantime, the documentation for System.Data.SqlClient is still relevant to Microsoft.Data.SqlClient. The APIs and functionality have not changed except for the additions mentioned in the release notes.
+
+* [SQL Server and ADO.NET (System.Data.SqlClient)](https://docs.microsoft.com/dotnet/framework/data/adonet/sql/index)
+* [System.Data.SqlClient API Browser](https://docs.microsoft.com/dotnet/api/system.data.sqlclient?view=netframework-4.8)
