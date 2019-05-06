@@ -36,3 +36,15 @@ It's coming. In the meantime, the documentation for System.Data.SqlClient is sti
 
 * [SQL Server and ADO.NET (System.Data.SqlClient)](https://docs.microsoft.com/dotnet/framework/data/adonet/sql/index)
 * [System.Data.SqlClient API Browser](https://docs.microsoft.com/dotnet/api/system.data.sqlclient?view=netframework-4.8)
+
+### 9. Is this a re-write of SqlClient?
+
+No. This brings the existing two code bases (one for System.Data.SqlClient in .NET Framework and one for System.Data.SqlClient in .NET Core) into a single package for distribution. There are still divergent code bases underneath Microsoft.Data.SqlClient which are compiled into the different supported targets. The .NET Framework code base compiles into the binaries in the package which support .NET Framework targets and the .NET Core code base compiles into the binaries in the package which support .NET Core and .NET Standard targets. When you add the NuGet package to your application, the package provides the appropriate binary for your application's defined target.
+
+The long-term goal is to merge the code bases but we aren't there yet.
+
+### 10. Why is there still feature disparity between .NET Framework targets and .NET Core/Standard targets?
+
+To understand this, you need to understand where the code for .NET Core came from. When .NET Core first came out several years ago, the code for SqlClient was brought over from .NET Framework at that time and a lot of changes were made to make it cross-platform and to fit into the functionality available in .NET Core at that time. The code bases continued to diverge from there with Framework seeing the majority of new feature work.
+
+We've been porting SqlClient feature changes from the Framework code to the Core code to bring the targets up to feature parity. But there are still a few things left to do.
