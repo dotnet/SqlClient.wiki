@@ -16,7 +16,7 @@ There are two primary changes:
 
 First, since this is an application level package, for .NET Framework any updates to the library will need to be shipped in an application update, rather than coming from Windows Update.  This matches the existing behavior for .NET Core applications. 
 
-Second, there are a few new features in Microsoft.Data.SqlClient which will not be backported to System.Data.SqlClient. Those features are Data Classification Support, UTF-8 support for .NET Core and .Net Framework, and Always Encrypted support for .NET Core.
+Second, there are a few new features in Microsoft.Data.SqlClient which will not be backported to System.Data.SqlClient. Those features are Data Classification Support, UTF-8 support for .Net Framework, and Always Encrypted support for .NET Core.
 
 ### 5. Where do I submit feature requests or bug reports for Microsoft.Data.SqlClient?
 
