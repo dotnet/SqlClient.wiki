@@ -1,10 +1,10 @@
 ### 1. Will this library be open sourced?
 
-Yes, we have a few cleanup tasks to prepare the library for open source, but by GA the plan is to open source the library and post the source here on GitHub.
+It is! https://github.com/dotnet/SqlClient
 
 ### 2. What will happen to System.Data.SqlClient in the existing .NET Core repository?
 
-The existing library will remain. PRs to the System.Data.SqlClient library will be ported to Microsoft.Data.SqlClient as relevant.
+The existing library will remain. PRs to the System.Data.SqlClient library will be ported to Microsoft.Data.SqlClient as relevant. Bugs and security issues which are deemed important will continue to be fixed in System.Data.SqlClient.
 
 ### 3. How do I switch from System.Data.SqlClient to Microsoft.Data.SqlClient?
 
@@ -45,6 +45,6 @@ The long-term goal is to merge the code bases but we aren't there yet.
 
 ### 10. Why is there still feature disparity between .NET Framework targets and .NET Core/Standard targets?
 
-To understand this, you need to understand where the code for .NET Core came from. When .NET Core first came out several years ago, the code for SqlClient was brought over from .NET Framework at that time and a lot of changes were made to make it cross-platform and to fit into the functionality available in .NET Core at that time. The code bases continued to diverge from there with Framework seeing the majority of new feature work.
+To understand this, you need to understand where the code for .NET Core came from. When .NET Core first came out several years ago, the code for SqlClient was brought over from .NET Framework and a lot of changes were made to make it cross-platform and to fit into the functionality available in .NET Core at that time. The code bases continued to diverge from there with Framework seeing the majority of new feature work.
 
 We've been porting SqlClient feature changes from the Framework code to the Core code to bring the targets up to feature parity. But there are still a few things left to do.
