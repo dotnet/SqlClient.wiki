@@ -32,10 +32,8 @@ Yes. The libraries can reside side by side just like any other library, but sinc
 
 ### 8. Where is the documentation for Microsoft.Data.SqlClient?
 
-It's coming. In the meantime, the documentation for System.Data.SqlClient is still relevant to Microsoft.Data.SqlClient. The APIs and functionality have not changed except for the additions mentioned in the release notes.
-
-* [SQL Server and ADO.NET (System.Data.SqlClient)](https://docs.microsoft.com/dotnet/framework/data/adonet/sql/index)
-* [System.Data.SqlClient API Browser](https://docs.microsoft.com/dotnet/api/system.data.sqlclient?view=netframework-4.8)
+* [SQL Server and ADO.NET (Microsoft.Data.SqlClient)](https://docs.microsoft.com/en-us/sql/connect/ado-net/sql)
+* [Microsoft.Data.SqlClient API Browser](https://docs.microsoft.com/dotnet/api/microsoft.data.sqlclient)
 
 ### 9. Is this a re-write of SqlClient?
 
