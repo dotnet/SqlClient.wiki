@@ -8,7 +8,7 @@ The existing library will remain. PRs to the System.Data.SqlClient library will 
 
 ### 3. How do I switch from System.Data.SqlClient to Microsoft.Data.SqlClient?
 
-Add the Nuget package to your project, then update your references and using statements.
+Add the Nuget package to your project, then update your references and using statements. Refer: [porting-cheat-sheet.md](https://github.com/dotnet/SqlClient/blob/master/porting-cheat-sheet.md)
 
 ### 4. What changes will I see in Microsoft.Data.SqlClient versus System.Data.SqlClient?
 
@@ -49,7 +49,7 @@ We've been porting SqlClient feature changes from the Framework code to the Core
 
 ### 11. Why do I get a PlatformNotSupported exception when my application hits a SqlClient method?
 
-The Microsoft.Data.SqlClient NuGet package includes a number of DLLs supporting different .NET targets and different runtime platforms. If you are getting a PlatformNotSupported exeception when you don't think you should be, it ultimately means your application is not loading the appropriate DLL. There could be a number of reasons for this. The NuGet package structure and infrastructure around referencing and loading referenced NuGet packages includes logic that allows a package to contain multiple DLLs which implement support for different .NET and platform targets. Meaning a different DLL for .NET Framework, .NET Core, .NET Standard, Windows, Linux, etc. The NuGet infrastructure will automatically reference and load the appropriate DLL based on your application's needs.
+The Microsoft.Data.SqlClient NuGet package includes a number of DLLs supporting different .NET targets and different runtime platforms. If you are getting a PlatformNotSupported Exception when you don't think you should be, it ultimately means your application is not loading the appropriate DLL. There could be a number of reasons for this. The NuGet package structure and infrastructure around referencing and loading referenced NuGet packages includes logic that allows a package to contain multiple DLLs which implement support for different .NET and platform targets. Meaning a different DLL for .NET Framework, .NET Core, .NET Standard, Windows, Linux, etc. The NuGet infrastructure will automatically reference and load the appropriate DLL based on your application's needs.
 
 If your application loads a DLL from a NuGet package directly, it bypasses all this logic and probably loads the incorrect DLL. The DLL in the NuGet package under lib/netstandard2.0/Microsoft.Data.SqlClient.dll is basically the fallback DLL for any unsupported target and simply throws the PlatformNotSupported exception for any call. This is a nicer exception than what you would otherwise get when running on a platform that does not have a DLL built for it. Ultimately, you want to use the NuGet package reference infrastructure or you would have to implement all this target framework and platform support logic yourself when determining which DLL to load.
 
