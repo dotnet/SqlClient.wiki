@@ -58,7 +58,7 @@ Additionally, the NuGet package contains all the dependency information for the 
 ### 12. I have upgraded `Microsoft.Data.SqlClient` to version **4.0.0**, but not able to open a connection which was working in previous version.
 
 `Microsoft.Data.SqlClient.SqlException (0x80131904): A connection was successfully established with the server, but then an error occurred during the login process. (provider: SSL Provider, error: 0 - The certificate chain was issued by an authority that is not trusted.)`
- `---> System.ComponentModel.Win32Exception (0x80090325): The certificate chain was issued by an authority that is not trusted` and similar exceptions may come by [PR #1210](https://github.com/dotnet/SqlClient/pull/1210).
+ `---> System.ComponentModel.Win32Exception (0x80090325): The certificate chain was issued by an authority that is not trusted` and similar exceptions might be seen due to this [breaking change](https://github.com/dotnet/SqlClient/blob/main/release-notes/4.0/4.0.0.md#breaking-changes).
 
 Starting from v4.0.0 the default value of the Encrypt connection setting has been changed from false to true. With the growing use of cloud databases and the need to ensure those connections are secure, it's time for this backwards-compatibility-breaking change.
 This is for security. Similar to http/https, if the client starts with allowing non-encrypted connections, it will always be susceptible to MITM attacks. Even if the server is configured to require encryption, there can be a MITM altering the server's response to say it doesn't require encryption. The MITM can then proxy the connection. `client <-plain text-> MITM <-encrypted-> server` = `the connection is compromised`.
