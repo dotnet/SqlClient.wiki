@@ -31,7 +31,7 @@ New-SelfSignedCertificate -Subject "CN=<FQDN>" -KeyAlgorithm RSA -KeyLength 2048
   
 ![tempsnip](https://user-images.githubusercontent.com/32077152/206936969-4408b9a6-7aa9-45a3-a8be-bccac0aa4843.png)
 
-10. Add required permission for SQL server instance user.
+10. Add required permission for SQL server instance user (NT Service\MSSQLSERVER).
 
 Now you should be able to import this certificate to SQL server using `SQL Server Configuration Manager`.
 
