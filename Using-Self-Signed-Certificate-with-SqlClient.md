@@ -1,18 +1,19 @@
 # Self-Signed Certificate 
 
 
-Before creating a self-signed certificate remember:
+Before we start let's have a brief look at Self-Signed Certificate definition:
+
   > In [cryptography](https://en.wikipedia.org/wiki/Cryptography) and [computer security](https://en.wikipedia.org/wiki/Computer_security), self-signed certificates are [public key certificates](https://en.wikipedia.org/wiki/Public_key_certificate) that are not issued by a [certificate authority](https://en.wikipedia.org/wiki/Certificate_authority) (CA). These self-signed certificates are easy to make and do not cost money. However, they do not provide any trust value. [Read more](https://en.wikipedia.org/wiki/Self-signed_certificate)
 
 ## Creating a self-Certificate
 
 **Remember that the subject of a self-signed certificate must be the very same name as the FQDN.**
 
-1. Change `<FQDN>` in `-Subject` property to your Fully Qualified Domain Name (FQDN) and Run the following `PowerShell` command:
+1. Change `<FQDN>` in `-Subject` property to your Fully Qualified Domain Name (FQDN) int the following `PowerShell` command and run it:
 ```powershell
 New-SelfSignedCertificate -Subject "CN=<FQDN>" -KeyAlgorithm RSA -KeyLength 2048 -CertStoreLocation "cert:\LocalMachine\My" -TextExtension @("2.5.29.17={text}DNS=localhost&IPAddress=127.0.0.1&IPAddress=::1") -HashAlgorithm “SHA256” -Type SSLServerAuthentication -Provider “Microsoft RSA SChannel Cryptographic Provider”
 ```
-2. type in search area run. When the Run application is opened type in mmc.
+2. type in search area the keyword `run`. When the `Run` application is opened type in `mmc`.
 3. Click on Add/Remove Snap-in
 4. In the left column click on `Certificates` and then click on `Add >` button.
 5. Select `Computer account` and click `Next >` and click `Finish`. You should be seeing something similar to the below picture:
