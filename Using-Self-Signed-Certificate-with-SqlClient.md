@@ -1,5 +1,5 @@
 # Self-Signed Certificate 
-With the recent breaking changes of `Microsoft.Data.SqlClient` regarding the default value of Connection string property `Encrypt` changed from `false` to `true` a client can use a Self-Signed certificate for testing purposes. 
+
 
 ## Creating a self-Certificate
 
