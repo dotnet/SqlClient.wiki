@@ -4,4 +4,4 @@ Welcome to the SqlClient wiki!
 
 - [Known Issues](https://github.com/dotnet/SqlClient/wiki/Known-Issues)
 
-- [Creating Self-Signed certificate](https://github.com/dotnet/SqlClient/wiki/Using-Self-Signed-Certificate-with-SqlClient.)
+- [Creating Self-Signed certificate](https://github.com/dotnet/SqlClient/wiki/Using-Self-Signed-Certificate-with-SqlClient)
