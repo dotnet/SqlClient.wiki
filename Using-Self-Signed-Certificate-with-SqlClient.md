@@ -11,7 +11,7 @@ Before we start let's have a brief look at Self-Signed Certificate definition:
 
 1. Change `<FQDN>` in `-Subject` property to your Fully Qualified Domain Name (FQDN) int the following `PowerShell` command and run it:
 ```powershell
-New-SelfSignedCertificate -Subject "CN=<FQDN>" -KeyAlgorithm RSA -KeyLength 2048 -CertStoreLocation "cert:\LocalMachine\My" -TextExtension @("2.5.29.17={text}DNS=localhost&IPAddress=127.0.0.1&IPAddress=::1") -HashAlgorithm “SHA256” -Type SSLServerAuthentication -Provider “Microsoft RSA SChannel Cryptographic Provider”
+New-SelfSignedCertificate -Subject "CN=<FQDN>" -KeyAlgorithm RSA -KeyLength 2048 -CertStoreLocation "cert:\LocalMachine\My" -TextExtension @("2.5.29.17={text}DNS=localhost&IPAddress=127.0.0.1&IPAddress=::1") -HashAlgorithm "SHA256" -Type SSLServerAuthentication -Provider "Microsoft RSA SChannel Cryptographic Provider"
 ```
 2. type in search area the keyword `run`. When the `Run` application is opened type in `mmc`.
 3. Click on Add/Remove Snap-in
