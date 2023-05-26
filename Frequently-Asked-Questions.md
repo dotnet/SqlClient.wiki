@@ -4,7 +4,7 @@ It is! https://github.com/dotnet/SqlClient
 
 ### 2. What will happen to System.Data.SqlClient in the existing .NET Core repository?
 
-The System.Data.SqlClient library will remain in maintenance mode. Bugs and security issues which are deemed critical will continue to be fixed in System.Data.SqlClient.
+The System.Data.SqlClient library in the .NET Core repository is the source for the  System.Data.SqlClient NuGet package. (It is distinctly different from System.Data.SqlClient in .NET Framework.) While technically supported for backwards compatibility, it has been in maintenance mode since 2019, having been based out of .NET Core 3.1, which is itself no longer supported. It will remain available on NuGet.org.
 
 ### 3. How do I switch from System.Data.SqlClient to Microsoft.Data.SqlClient?
 
@@ -14,9 +14,9 @@ Add the Nuget package to your project, then update your references and using sta
 
 There are two primary changes:
 
-First, since this is an application level package, for .NET Framework any updates to the library will need to be shipped in an application update, rather than coming from Windows Update.  This matches the existing behavior for .NET Core applications. 
+First, since this is an application level package, for .NET Framework any updates to the library will need to be shipped in an application update, rather than coming from Windows Update. This matches the existing behavior for .NET/.NET Core applications.
 
-Second, there are a few new features in Microsoft.Data.SqlClient which will not be backported to System.Data.SqlClient. Those features are Data Classification Support, UTF-8 support for .NET Framework, and Always Encrypted support for .NET Core.
+Second, new features are being introduced in Microsoft.Data.SqlClient which will not be backported to System.Data.SqlClient. Features like Data Classification Support, UTF-8 support for .NET Framework, Always Encrypted support for .NET/.NET Core, TDS 8 support, and many new Azure Active Directory authentication options.
 
 ### 5. Where do I submit feature requests or bug reports for Microsoft.Data.SqlClient?
 
