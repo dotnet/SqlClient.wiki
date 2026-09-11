@@ -2,7 +2,7 @@
 
 [Home](Home) / Versions and direction / Roadmap
 
-> Plans are subject to change. Release versions and target dates are maintained in the linked trackers, not copied here. **Needs confirmation** means the scope or delivery commitment is not established by the available public evidence.
+> Plans are subject to change. Release versions and target dates are maintained in the linked trackers, not copied here.
 
 The Microsoft.Data.SqlClient roadmap describes priorities for improving SQL Server connectivity, performance, reliability, and developer experience. Priorities and timelines may change based on community feedback, engineering constraints, and business needs.
 
