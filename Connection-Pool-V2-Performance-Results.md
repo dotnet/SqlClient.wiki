@@ -12,11 +12,9 @@ AppContext.SetSwitch(
 
 Pool V2 remains opt-in throughout the 7.x release band. Set the switch to `false` and restart the application to return to the legacy pool.
 
-## Cold-start connection ramp
+## Highlighted Result: Cold-start connection ramp
 
 The cold-start tests clear the pool, then time `N` concurrent callers that open and hold exactly `N` physical connections until every open completes. The measured time includes caller creation, connection creation, synchronization, and returning connections to the pool; pool clearing and setup are excluded. Tests cover 10, 25, 50, and 100 concurrent callers with `Max Pool Size=200`.
-
-## Highlighted Results
 
 ### Synchronous callers
 
@@ -30,7 +28,7 @@ Synchronous callers use dedicated threads and `Open()`. At 100 callers on Linux,
 
 Asynchronous callers use tasks and `OpenAsync()`. At 100 callers on Linux, the mean time fell from 604.1 ms to 92.0 ms, a 6.6x speedup.
 
-## Rapid-fire open and close
+## Highlighted Result: Rapid-fire open and close
 
 The rapid-fire tests use a fully pre-warmed pool and repeatedly check out and immediately return connections. They measure a zero-hold-time case for the hot acquire, return, and waiter-handoff paths.
 
