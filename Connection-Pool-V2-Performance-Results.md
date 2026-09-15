@@ -2,7 +2,7 @@
 
 [Home](Home) / [Feature guides](Feature-Recipes)
 
-Connection Pool V2 is a channel-based pool implementation available in Microsoft.Data.SqlClient 7.1.0. Set the switch at application startup, before opening any database connections:
+Connection Pool V2 is available in Microsoft.Data.SqlClient 7.1.0. Set the switch at application startup, before opening any database connections:
 
 ```csharp
 AppContext.SetSwitch(
