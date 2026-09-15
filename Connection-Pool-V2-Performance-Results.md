@@ -50,21 +50,30 @@ The complete result set contains 68 matching benchmark and parameter rows for Li
 
 ### Comparison method
 
-- Each benchmark runs in separate processes with `UseConnectionPoolV2=false` for the legacy pool and `true` for Pool V2, because pool selection is cached for the process.
-- Legacy and Pool V2 benchmark units run back to back on the same platform and reserved CPU set.
-- BenchmarkDotNet uses the in-process MediumRun job on `net9.0` with Server GC, `MemoryDiagnoser`, and `ThreadingDiagnoser`.
-- Slowdowns greater than 10% were rerun for three total passes and reported only when reproduced in a strict majority.
+- This report compares paired benchmark runs configured with `UseConnectionPoolV2=false` for the legacy `WaitHandleDbConnectionPool` and `true` for Pool V2. Pool implementation selection is cached when the first pool is created, so the two configurations must execute in separate benchmark processes.
+- The perf pipeline is a configurable baseline/current comparison harness. It does not automatically create a Pool V2 A/B comparison. Its normal baseline can be a released NuGet package or another source ref; the Pool V2 comparison uses the same harness with the two pool-switch configurations.
+- In the default `interleaved` mode, the harness builds each variant once, then executes one benchmark unit at a time, baseline first and candidate second, before proceeding to the next unit. The legacy `sequential` mode instead completes the full baseline suite before the full candidate suite.
+- A first-pass slowdown above the configured 10% threshold causes only the affected benchmark unit to be re-run for the remaining best-of-three passes. The pipeline marks a regression confirmed only when a strict majority of those passes exceed the threshold; this is a reproducibility check, not a statistical-significance test.
+- Speedup is calculated within each platform as `legacy mean / Pool V2 mean`. A value above 1.0x means Pool V2 is faster. Linux and Windows timings are separate machine runs and must not be compared directly.
 
 ### Perf lab environment
 
 | Setting | Value |
 | --- | --- |
-| Platforms | Separate Linux and Windows client runs in the internal SqlClient performance lab on Azure Dedicated Hosts. |
+| Host lifecycle | The `InternalDriverTools/PerfTest` template provisions a Perf Test Lab VM on Azure Dedicated Hosts, copies the source tree to it, invokes the platform script over SSH, copies result artifacts back, and tears the VM down. |
+| Platforms | Separate Linux and Windows runs. Linux uses the Bash entry point; Windows uses the PowerShell entry point. |
 | Windows run | [Azure DevOps build 170431](https://sqlclientdrivers.visualstudio.com/ADO.Net/_build/results?buildId=170431&view=ms.vss-build-web.run-extensions-tab). |
 | Linux run | Previously supplied Linux comparison using the matching parameter matrix. |
-| CPU isolation | The harness pins the benchmark client and SQL Server to disjoint CPU sets supplied by the perf-lab template. |
-| Runtime | `net9.0`, Release configuration, Server GC. |
-| SQL Server | The perf-lab SQL instance and `sqlclient-perf-db` database. Each build records exact CPU topology, SQL version, MAXDOP, memory, affinity, and tempdb layout in its diagnostics artifact. |
+| SQL Server setup | The template supplies `SQL_SERVER` and `SQL_PASSWORD`. The run script creates `sqlclient-perf-db` if necessary, captures SQL configuration, verifies connectivity with `SELECT 1`, and warms the database buffer pool and plan cache before running benchmarks. |
+| CPU isolation | The template assigns disjoint client and SQL Server CPU sets. The script pins the benchmark client to `PERF_CLIENT_CPUS` with `taskset` on Linux or `ProcessorAffinity` on Windows. If pinning is unavailable, it emits a warning and continues without it. |
+| Runtime | The pipeline builds Release configuration and accepts `net8.0`, `net9.0`, or `net10.0`; these results use `net9.0` with Server GC. `UseOptimizedAsyncBehaviour=true` and `UseManagedSniOnWindows=false` were the configured defaults. |
+| Diagnostics and artifacts | The scripts record host CPU topology, SQL version, MAXDOP, memory, affinity, tempdb layout, and per-pass CPU-clock and thermal telemetry. BenchmarkDotNet full JSON and GitHub Markdown reports are published as pipeline artifacts. |
+
+### Measurement configuration
+
+The test runner copies the checked-in `runnerconfig.jsonc`, replaces only its connection string with the VM connection, and applies explicitly requested behavior-flag overrides. BenchmarkDotNet runs in-process because the AppContext switches must apply to the process executing the benchmarks. The configuration uses `MediumRun`, Server GC, `MemoryDiagnoser`, `ThreadingDiagnoser`, one unroll factor, and runner-specific launch, warm-up, iteration, and invocation counts.
+
+The pool-focused runners use one launch and one warm-up. Connection-pool contention and churn benchmarks use 15 measured iterations and one invocation per iteration; connection-pool stress benchmarks use 20 measured iterations and one invocation per iteration. The full-results chart selects the 68 matching connection-pool benchmark and parameter rows from the raw BenchmarkDotNet reports.
 
 ### What each pool benchmark measures
 
