@@ -12,20 +12,11 @@ AppContext.SetSwitch(
 
 Pool V2 remains opt-in throughout the 7.x release band. Set the switch to `false` and restart the application to return to the legacy pool.
 
-## Results at a glance
-
-| Benchmark | Linux | Windows |
-| --- | ---: | ---: |
-| Cold-start ramp, synchronous | Up to 5.4x faster | Up to 9.8x faster |
-| Cold-start ramp, asynchronous | Up to 6.6x faster | Up to 9.6x faster |
-| Rapid-fire open/close, synchronous | Up to 7.0x faster | Up to 1.18x faster |
-| Rapid-fire open/close, asynchronous | Up to 6.2x faster | Up to 1.17x faster |
-
-Speedup is calculated independently on each platform as `legacy mean / Pool V2 mean`. Values above 1.0x mean Pool V2 is faster; absolute milliseconds should not be compared across Linux and Windows.
-
 ## Cold-start connection ramp
 
 The cold-start tests clear the pool, then time `N` concurrent callers that open and hold exactly `N` physical connections until every open completes. The measured time includes caller creation, connection creation, synchronization, and returning connections to the pool; pool clearing and setup are excluded. Tests cover 10, 25, 50, and 100 concurrent callers with `Max Pool Size=200`.
+
+## Highlighted Results
 
 ### Synchronous callers
 
