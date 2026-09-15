@@ -3,6 +3,7 @@
 ### Start building
 - [Getting started](Getting-Started)
 - [Feature guides](Feature-Recipes)
+- [Connection Pool V2 performance results](Connection-Pool-V2-Performance-Results)
 
 ### Migrate from System.Data.SqlClient
 - [Plan and checklist](Migrating-from-System.Data.SqlClient)
