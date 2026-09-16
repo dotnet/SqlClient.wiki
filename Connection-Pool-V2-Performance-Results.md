@@ -58,16 +58,22 @@ The complete result set contains 68 matching benchmark and parameter rows for Li
 
 ### Perf lab environment
 
-| Setting | Value |
-| --- | --- |
-| Host lifecycle | The `InternalDriverTools/PerfTest` template provisions a Perf Test Lab VM on Azure Dedicated Hosts, copies the source tree to it, invokes the platform script over SSH, copies result artifacts back, and tears the VM down. |
-| Platforms | Separate Linux and Windows runs. Linux uses the Bash entry point; Windows uses the PowerShell entry point. |
-| Windows run | [Azure DevOps build 170431](https://sqlclientdrivers.visualstudio.com/ADO.Net/_build/results?buildId=170431&view=ms.vss-build-web.run-extensions-tab). |
-| Linux run | Previously supplied Linux comparison using the matching parameter matrix. |
-| SQL Server setup | The template supplies `SQL_SERVER` and `SQL_PASSWORD`. The run script creates `sqlclient-perf-db` if necessary, captures SQL configuration, verifies connectivity with `SELECT 1`, and warms the database buffer pool and plan cache before running benchmarks. |
-| CPU isolation | The template assigns disjoint client and SQL Server CPU sets. The script pins the benchmark client to `PERF_CLIENT_CPUS` with `taskset` on Linux or `ProcessorAffinity` on Windows. If pinning is unavailable, it emits a warning and continues without it. |
-| Runtime | The pipeline builds Release configuration and accepts `net8.0`, `net9.0`, or `net10.0`; these results use `net9.0` with Server GC. `UseOptimizedAsyncBehaviour=true` and `UseManagedSniOnWindows=false` were the configured defaults. |
-| Diagnostics and artifacts | The scripts record host CPU topology, SQL version, MAXDOP, memory, affinity, tempdb layout, and per-pass CPU-clock and thermal telemetry. BenchmarkDotNet full JSON and GitHub Markdown reports are published as pipeline artifacts. |
+The following values were recorded in the `perf-results` diagnostics artifacts for the paired experiment runs. The client and SQL Server ran on the same VM in each run.
+
+| Setting | Linux: [build 170091](https://sqlclientdrivers.visualstudio.com/ADO.Net/_build/results?buildId=170091&view=results) | Windows: [build 170477](https://sqlclientdrivers.visualstudio.com/ADO.Net/_build/results?buildId=170477&view=results) |
+| --- | --- | --- |
+| Host lifecycle | `InternalDriverTools/PerfTest` provisions a Perf Test Lab VM on Azure Dedicated Hosts, copies the source tree, runs the Linux script over SSH, collects artifacts, and tears the VM down. | `InternalDriverTools/PerfTest` provisions a Perf Test Lab VM on Azure Dedicated Hosts, copies the source tree, runs the Windows script over SSH, collects artifacts, and tears the VM down. |
+| Client OS | Ubuntu 22.04.5 LTS (Jammy Jellyfish), x64 | Windows Server 2022 Datacenter Azure Edition, version 10.0.20348.5499, x64 |
+| Processor | Intel Xeon Platinum 8168 at 2.70 GHz. One socket, 16 physical cores, 32 logical processors, two threads per core, one NUMA node. | Intel Xeon Platinum 8168 at 2.70 GHz. One socket, 16 physical cores, 32 logical processors, two threads per core. |
+| Virtualization | Microsoft full hypervisor virtualization | Microsoft Hyper-V virtualization |
+| Runtime | .NET 9.0.19, x64 RyuJIT, Release; .NET SDK 10.0.300; BenchmarkDotNet 0.15.8 | .NET 9.0.19, x64 RyuJIT, Release; .NET SDK 10.0.300; BenchmarkDotNet 0.15.8 |
+| SQL Server | SQL Server 2022 Developer Edition, RTM-CU26, 16.0.4265.3, x64 | SQL Server 2025 Enterprise Evaluation Edition, RTM, 17.0.1000.7, x64 |
+| SQL Server OS | Ubuntu 22.04.5 LTS, x64 | Windows Server 2022 Datacenter Azure Edition, version 10.0 build 20348, x64 |
+| SQL engine settings | `MAXDOP=8`; cost threshold for parallelism `50`; min/max server memory `16/38,575 MB`; affinity mask `65535`; I/O affinity `0`; eight tempdb data files | `MAXDOP=8`; cost threshold for parallelism `50`; min/max server memory `16/49,148 MB`; affinity mask `65535`; I/O affinity `0`; eight tempdb data files |
+| Database and preflight | The script creates `sqlclient-perf-db` if necessary, records SQL configuration, verifies `SELECT 1`, and warms the database buffer pool and plan cache before benchmarks. | The script creates `sqlclient-perf-db` if necessary, records SQL configuration, verifies `SELECT 1`, and warms the database buffer pool and plan cache before benchmarks. |
+| CPU isolation | The template assigns disjoint client and SQL Server CPU sets. The script pins the client to `PERF_CLIENT_CPUS` with `taskset`; it warns and continues if pinning is unavailable. | The template assigns disjoint client and SQL Server CPU sets. The script pins the client to `PERF_CLIENT_CPUS` through `ProcessorAffinity`; it warns and continues if pinning is unavailable. |
+| Switch and run configuration | `UseConnectionPoolV2` was the switch under test; `UseOptimizedAsyncBehaviour=true`; interleaved mode; 10% regression threshold; three confirmation runs | `UseConnectionPoolV2` was the switch under test; `UseOptimizedAsyncBehaviour=true`; `UseManagedSniOnWindows=false`; interleaved mode; 10% regression threshold; three confirmation runs |
+| Artifacts | BenchmarkDotNet full JSON and GitHub Markdown reports, host CPU topology, SQL configuration, and per-pass CPU-clock and thermal telemetry | BenchmarkDotNet full JSON and GitHub Markdown reports, host CPU topology, SQL configuration, and per-pass CPU-clock and thermal telemetry |
 
 ### Measurement configuration
 
