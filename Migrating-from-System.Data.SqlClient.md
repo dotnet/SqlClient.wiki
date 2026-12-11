@@ -4,7 +4,7 @@
 
 **A safe migration is more than a namespace replacement.** Start with a dependency inventory, keep provider-specific objects on the correct side of library boundaries, and make security settings explicit.
 
-This guide covers `System.Data.SqlClient` (SDS) to `Microsoft.Data.SqlClient` (MDS), with differences called out for the 6.1 and 7.0 release lines. The five pages include the migration actions, configuration examples, and compatibility checks needed for those targets. Microsoft Learn and official release notes provide deeper product reference; this is not an exhaustive binary API diff.
+This guide covers moving from `System.Data.SqlClient` (SDS) to `Microsoft.Data.SqlClient` (MDS). The five-step checklist includes examples for the 6.1 and 7.0 lines. If your target is 8.0, also apply the version-specific checks below.
 
 ## Separate three changes
 
@@ -23,6 +23,14 @@ Choose a supported line and current patch in [Releases and support](Releases-and
 Inventory applications, shared libraries, plugins, ORMs/providers, configuration sources, background jobs, and deployment targets. An ORM using MDS internally does not prove your own application has no SDS references.
 
 **Stop and assess:** SQLCLR code using an in-process context connection is not a drop-in MDS migration. Keep that path on its supported in-box provider or redesign it separately. For LocalDB, FILESTREAM, distributed transactions, spatial libraries, or custom native components, check the exact feature/runtime/OS combination before committing to a platform move.
+
+## If your target is 8.0
+
+- **Runtime and packages:** Target .NET 10 or later on modern .NET, or .NET Framework 4.6.2+ on Windows. Align the driver and installed companion packages, including `Microsoft.Data.SqlClient.Extensions.Azure` for driver-provided Entra authentication. Native SNI and `Microsoft.SqlServer.Server` are versioned independently. On .NET Framework, review binding redirects when upgrading from 7.x: the family assembly version changed to `8.0.0.0`.
+- **Connections:** Test `Open` and `OpenAsync` with a busy pool: waiting and login now share the same timeout budget. Exercise failover with the protocol and connection string you deploy; omitted `MultiSubnetFailover` now defaults to `true` for eligible TCP connections. See [networking defaults and compatibility options](https://github.com/dotnet/SqlClient/blob/v8.0.0/doc/networking-defaults.md).
+- **Vector results:** If a .NET 10 consumer casts `float16` results to JSON strings, test it against a server that negotiates V2. The new default can return `SqlVector<Half>` instead. Set `Vector Type Support=v1` on that connection to retain the earlier string contract.
+
+See the [8.0 release notes](https://github.com/dotnet/SqlClient/releases/tag/v8.0.0) for the full list of changes.
 
 ## Five-step migration checklist
 

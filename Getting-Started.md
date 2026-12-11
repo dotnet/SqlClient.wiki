@@ -15,7 +15,7 @@ Installing the driver does not install SQL Server or grant database access.
 ## Your first connection
 
 1. Follow [Install Microsoft.Data.SqlClient](https://learn.microsoft.com/sql/connect/ado-net/download-microsoft-sqlclient-data-provider) to add the NuGet package at the selected supported patch version.
-2. For MDS 7.x driver-provided Entra authentication, also add the matching `Microsoft.Data.SqlClient.Extensions.Azure` package. SQL authentication and Windows integrated security do not require this extension.
+2. For driver-provided Microsoft Entra authentication on SqlClient 7.x or 8.0, also install `Microsoft.Data.SqlClient.Extensions.Azure` at the same version as the driver. SQL authentication and Windows integrated security do not require this extension.
 3. Use the `Microsoft.Data.SqlClient` namespace. Keep general ADO.NET types such as `DbConnection` and `SqlDbType` in their existing namespaces.
 4. Supply connection settings through application configuration or a secret store. Require encryption and validate the server certificate; do not solve a trust error by quietly disabling validation.
 5. Follow the [official getting-started tutorial](https://learn.microsoft.com/sql/connect/ado-net/get-started-sqlclient-driver). Begin with a small query using the identity and host configuration you will deploy.
